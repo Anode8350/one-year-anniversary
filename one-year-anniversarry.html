@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Daily Love Notes for My Arela💫🤍</title>
+<style>
+  body {
+    background: linear-gradient(to bottom, #fff0f5, #ffe4e1);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #5a2a2a;
+    margin: 0; padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+  }
+  h1 {
+    color: #d6336c;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .notes-container {
+    max-width: 600px;
+    width: 100%;
+  }
+  .note {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 1.5rem 2rem;
+    margin-bottom: 1.3rem;
+    transition: filter 0.3s ease;
+  }
+  .note.locked {
+    color: #b1888f;
+    filter: blur(5px);
+    user-select: none;
+    position: relative;
+  }
+  .note.locked::after {
+    content: "🔒";
+    font-size: 2rem;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .note-header {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    color: #c93b6a;
+  }
+  .note-text {
+    margin-bottom: 0.8rem;
+    font-size: 1rem;
+    line-height: 1.3;
+  }
+  .note-dare {
+    font-style: italic;
+    color: #c0392b;
+    font-size: 0.95rem;
+  }
+  footer {
+    margin-top: auto;
+    font-size: 0.9rem;
+    color: #a0525a;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+  <h1>30 Days of Love Notes for My Arela💫🤍</h1>
+  <div class="notes-container" id="notesContainer"></div>
+  <footer>&copy; 2025 - Your love, forever.</footer>
+
+  <script>
+    const startDate = new Date('2025-08-31T00:00:00');
+
+    const loveNotes = [
+      { nickname: "My Arela💫🤍", note: "I still can't believe I get to call you mine. You’re my soft place to fall, my happy thought, my everything.", dare: "Whisper your favorite memory of us to yourself, and smile. Then text me one word from it." },
+      { nickname: "Mama❤️", note: "You know what would make today 100x better? Your hugs. Your cuddles are literally my therapy.", dare: "Send me a pic of your 'I need cuddles' face. Let's rate it 11/10 together." },
+      { nickname: "Kanono😉", note: "If kisses were stars, I’d give you the entire sky.", dare: "Blow me a kiss in a voice note. Bonus points if you make it dramatic." },
+      { nickname: "My Arela💫🤍", note: "You’re the reason my heart skips a beat — either that or coffee. Nah… it's you.", dare: "Call me and tell me one thing you love about our relationship." },
+      { nickname: "Mama❤️", note: "They say nobody’s perfect, but clearly, they’ve never seen you sleepy.", dare: "Send me your 'I-just-woke-up' selfie. I promise not to fall in love again (just kidding, I will)." },
+      { nickname: "Kanono😉", note: "You + me + a cozy blanket = my ideal night.", dare: "Text me one fantasy date you'd love us to go on." },
+      { nickname: "My Arela💫🤍", note: "One week in, and I’m already addicted to writing you love notes. You're basically my daily dose of dopamine.", dare: "Surprise me with a compliment. I’ll blush, I swear." },
+      { nickname: "Mama❤️", note: "If love was a sport, I’d be winning gold with you every day.", dare: "Choose a secret code word for 'I love you.' Text it randomly today." },
+      { nickname: "Kanono😉", note: "You’re my personal serotonin dispenser, and also dangerously kissable.", dare: "Describe one kiss from me you still remember vividly." },
+      { nickname: "My Arela💫🤍", note: "You make my world spin — in the best, most dizzying way.", dare: "Record yourself saying 'I love you' in the cutest voice possible." },
+      { nickname: "Mama❤️", note: "You + Your Laugh = My Weakness.", dare: "Send me a 10-second video of you laughing. Even fake ones count!" },
+      { nickname: "Kanono😉", note: "If I had a penny for every time I thought about you... I’d be broke. Because you're priceless.", dare: "Tell me something you love that I do for you — even if it’s silly." },
+      { nickname: "My Arela💫🤍", note: "Have I told you today how beautiful you are? Inside and out? Consider this your daily reminder.", dare: "Look in the mirror and say: 'Daaaamn I’m fine.' Then text me that same energy 😏" },
+      { nickname: "Mama❤️", note: "You’re the kind of girl that love songs are written about.", dare: "Send me a song that reminds you of *us*." },
+      { nickname: "Kanono😉", note: "Halfway through the love notes — and I’m still crazy about you.", dare: "Text me a number between 1–10. I’ll give you a love confession based on the number." },
+      { nickname: "My Arela💫🤍", note: "Your voice is literally my favorite sound.", dare: "Call me and just say “Hi babe” — watch me melt." },
+      { nickname: "Mama❤️", note: "You’re the human version of a Sunday morning: calm, warm, and impossible not to fall in love with.", dare: "Describe your perfect lazy day with me." },
+      { nickname: "Kanono😉", note: "Warning: Highly flammable. One kiss from you and I’m on fire. 🔥", dare: "Tell me how you’d kiss me if we were alone right now… be honest." },
+      { nickname: "My Arela💫🤍", note: "You make me believe in magic — and it's mostly in your smile.", dare: "Smile at someone today… then text me 'done' so I know the world got a little brighter." },
+      { nickname: "Mama❤️", note: "Sometimes I just stare at your pics and whisper, 'Damn, I’m lucky.'", dare: "Send me a pic that *you* think makes you look the hottest." },
+      { nickname: "Kanono😉", note: "You make ordinary days feel like adventures.", dare: "Describe a random day we had together that made your heart happy." },
+      { nickname: "My Arela💫🤍", note: "I’m convinced the universe made you just for me.", dare: "Text me one thing that makes you feel deeply connected to me." },
+      { nickname: "Mama❤️", note: "You're sexy when you’re confident. You’re sexy when you’re shy. Basically… always.", dare: "Say 'I’m hot and I know it' in a voice note. I dare you." },
+      { nickname: "Kanono😉", note: "Just thinking about holding you right now is driving me a little insane.", dare: "Tell me where you want my hands when we cuddle next time. 😏" },
+      { nickname: "My Arela💫🤍", note: "You're my home. My heart beats different when you're near.", dare: "Write me a one-line love poem. It can be weird, cheesy, or deep." },
+      { nickname: "Mama❤️", note: "You’re the plot twist I didn’t see coming — and the best chapter of my life.", dare: "Describe our love story in 3 emojis." },
+      { nickname: "Kanono😉", note: "I want to grow old with you, and still flirt with you like we’re teenagers.", dare: "Text me what 'old us' would be doing on a Sunday morning." },
+      { nickname: "My Arela💫🤍", note: "Sometimes I re-read your old texts just to feel butterflies again.", dare: "Scroll back to one of our first convos. Screenshot & send your fave line." },
+      { nickname: "Mama❤️", note: "You're not just my girlfriend. You’re my person. My heart. My peace.", dare: "Close your eyes, take a deep breath, and say: 'I am loved.' Because you are — endlessly." },
+      { nickname: "Kanono😉", note: "30 days of love notes and I’m just getting started. This isn’t the end — it’s just another beginning.", dare: "Write me your own mini love note. One line. From the heart. I’ll treasure it forever." }
+    ];
+
+    function getDayDiff() {
+      const now = new Date();
+      const diff = now - startDate;
+      return Math.floor(diff / (1000 * 60 * 60 * 24));
+    }
+
+    function renderNotes() {
+      const dayDiff = getDayDiff();
+      const container = document.getElementById('notesContainer');
+      container.innerHTML = '';
+
+      if(dayDiff < 0) {
+        container.innerHTML = `<p style="text-align:center; font-size:1.2rem; color:#c93b6a;">
+          The love notes start unlocking on August 31, 2025.<br/>Can't wait to share these with you, Mama❤️!
+        </p>`;
+        return;
+      }
+
+      loveNotes.forEach((note, idx) => {
+        const isUnlocked = idx <= dayDiff && dayDiff < loveNotes.length;
+        const isLocked = idx > dayDiff;
+
+        const noteEl = document.createElement('div');
+        noteEl.classList.add('note');
+        if (isLocked) noteEl.classList.add('locked');
+
+        if(isLocked) {
+          noteEl.innerHTML = `<div style="text-align:center; font-size:1.3rem; user-select:none;">
+            🔒 This note unlocks on day ${idx + 1}
+          </div>`;
+        } else {
+          noteEl.innerHTML = `
+            <div class="note-header">💌 For ${note.nickname}</div>
+            <div class="note-text">${note.note}</div>
+            <div class="note-dare">🎯 Dare: ${note.dare}</div>
+          `;
+        }
+        container.appendChild(noteEl);
+      });
+    }
+
+    window.onload = renderNotes;
+  </script>
+</body>
+</html>
